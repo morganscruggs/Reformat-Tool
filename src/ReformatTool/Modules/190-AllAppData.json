@@ -1,0 +1,22 @@
+// A safety copy of all of %APPDATA% (Roaming). It's restored to a folder on the Desktop instead of over
+// the new install, so you can copy back just what you need.
+{
+  "Id": "AllAppData",
+  "Name": "All of AppData (Roaming)",
+  "Category": "Windows",
+  "Description": "A safety copy of every app's settings. Restored to a folder on your Desktop, so nothing gets overwritten",
+  "RestoreToFolder": true,
+  "Folders": [
+    {
+      "Name": "Roaming",
+      "Path": "%APPDATA%",
+      // Caches and crash logs apps rebuild by themselves
+      "ExcludeDirs": ["Cache", "Code Cache", "GPUCache", "DawnCache", "DawnGraphiteCache", "DawnWebGPUCache", "GrShaderCache",
+                      "ShaderCache", "GPUPersistentCache", "CachedData", "CachedExtensionVSIXs", "CacheStorage", "ScriptCache",
+                      "Crashpad", "CrashReports", "logs"],
+      // Crash dumps, and lock markers that running apps hold open
+      "ExcludeFiles": ["*.dmp", "LOCK"]
+    }
+  ],
+  "RestoreNote": "Your old AppData is in {RestoredFolder}. Copy back only what you need, with that app closed."
+}

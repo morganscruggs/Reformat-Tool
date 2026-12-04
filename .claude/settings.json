@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/build-on-change.ps1\"",
+            "timeout": 300,
+            "statusMessage": "Building Release\\ReformatTool.exe..."
+          }
+        ]
+      }
+    ]
+  }
+}

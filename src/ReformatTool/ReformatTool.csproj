@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 is built into Windows 10 (1903+) and 11, so the exe needs nothing installed. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ReformatTool</RootNamespace>
+    <AssemblyName>ReformatTool</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Run as 64-bit on 64-bit Windows, so Program Files / System32 / registry paths aren't redirected. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- Keep debug info inside the exe so there's only one file to ship. -->
+    <DebugType>embedded</DebugType>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Reformat Tool</Product>
+    <AssemblyTitle>Reformat Tool</AssemblyTitle>
+    <Description>Back up and restore app and Windows settings around a reformat.</Description>
+    <Copyright></Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Built-in backup items. Add a new .json file here and rebuild to add a checkbox. -->
+    <None Remove="Modules\*.json" />
+    <EmbeddedResource Include="Modules\*.json" LogicalName="Modules/%(Filename)%(Extension)" />
+    <None Remove="app.ico" />
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+  <!-- Every Release build also puts the exe in <repo>\Release\ (the file to share). -->
+  <Target Name="CopyToReleaseFolder" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <ReleaseFolder>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\Release'))</ReleaseFolder>
+    </PropertyGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ReleaseFolder)" Retries="2" RetryDelayMilliseconds="500" />
+    <Message Importance="high" Text="Built: $(ReleaseFolder)\$(TargetFileName)" />
+  </Target>
+
+</Project>

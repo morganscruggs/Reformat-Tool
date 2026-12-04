@@ -1,0 +1,8 @@
+// A list of installed apps: a winget file to reinstall them in one go, plus every program by name.
+{
+  "Id": "InstalledApps",
+  "Name": "Installed Apps List",
+  "Category": "Windows",
+  "Description": "A winget file to reinstall your apps in one go, plus a list of every installed program",
+  "Actions": ["InstalledApps"]
+}

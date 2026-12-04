@@ -1,0 +1,15 @@
+// Aqua Computer aquasuite. It isn't installed on the PC this was written on, so there are no automatic
+// paths yet - export your settings from aquasuite and pick the file(s).
+{
+  "Id": "Aquasuite",
+  "Name": "aquasuite",
+  "Category": "Applications",
+  "Description": "Aqua Computer aquasuite settings, from files you export",
+  "DetectPaths": ["%ProgramFiles%\\aquasuite", "%ProgramFiles(x86)%\\aquasuite", "%ProgramFiles%\\Aqua Computer", "%ProgramFiles(x86)%\\Aqua Computer"],
+  "Manual": {
+    "Instructions": "Use aquasuite's export or backup option to save your settings to a file, then pick it here.",
+    "Filter": "All files (*.*)|*.*",
+    "StartFolder": "{Documents}",
+    "RestoreInstructions": "Install aquasuite, then import these files."
+  }
+}

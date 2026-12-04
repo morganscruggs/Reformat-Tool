@@ -1,0 +1,15 @@
+// Fanatec: the wheel base stores its own tuning, and the Fanatec software keeps no settings files on
+// this PC, so this is just a place to include any profile files you've saved yourself.
+{
+  "Id": "Fanatec",
+  "Name": "Fanatec Wheel",
+  "Category": "Applications",
+  "Description": "The wheel base keeps its own tuning settings; this only saves profile files you've exported",
+  "DetectPaths": ["%ProgramFiles%\\Fanatec"],
+  "Manual": {
+    "Instructions": "Optional: if you've saved tuning or FanaLab profiles to files, pick them here.",
+    "Filter": "All files (*.*)|*.*",
+    "StartFolder": "{Documents}",
+    "RestoreInstructions": "Load these profiles again in the Fanatec app or FanaLab."
+  }
+}

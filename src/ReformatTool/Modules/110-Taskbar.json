@@ -1,0 +1,58 @@
+// Windows taskbar: pinned apps, alignment, buttons, auto-hide and tray icon visibility.
+{
+  "Id": "Taskbar",
+  "Name": "Windows Taskbar",
+  "Category": "Windows",
+  "Description": "Pinned apps, alignment, taskbar buttons, auto-hide, tray icon visibility",
+  "RestoreWarning": "Windows Explorer restarts to apply the taskbar: the taskbar blinks and open File Explorer windows close.",
+
+  "Folders": [
+    { "Name": "PinnedApps", "Path": "%APPDATA%\\Microsoft\\Internet Explorer\\Quick Launch\\User Pinned\\TaskBar" }
+  ],
+
+  "RegistryKeys": [
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Taskband",       // pinned apps and their order
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3",    // position and auto-hide
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MMStuckRects3",  // taskbars on other monitors
+    "HKCU\\Control Panel\\NotifyIconSettings"                                     // which tray icons are shown
+  ],
+
+  // Individual values, so other Explorer settings in the same keys aren't touched.
+  "RegistryValues": [
+    {
+      "Key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "Names": [
+        "TaskbarAl",                   // alignment: 0 = left, 1 = center
+        "TaskbarGlomLevel",            // combine buttons
+        "MMTaskbarEnabled",            // show taskbar on all displays
+        "MMTaskbarMode",               // where buttons show on other displays
+        "MMTaskbarGlomLevel",          // combine buttons on other displays
+        "ShowTaskViewButton",
+        "TaskbarDa",                   // Widgets button
+        "TaskbarMn",                   // Chat button (older Windows 11)
+        "ShowCopilotButton",
+        "TaskbarSmallIcons",
+        "TaskbarSi",                   // icon size
+        "TaskbarAnimations",
+        "TaskbarBadges",
+        "TaskbarFlashing",
+        "TaskbarSd",                   // show desktop when clicking the far corner
+        "TaskbarAutoHideInTabletMode",
+        "TaskbarSizeMove",             // lock the taskbar
+        "ShowSecondsInSystemClock",
+        "EnableAutoTray"               // hide inactive tray icons
+      ]
+    },
+    {
+      "Key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+      "Names": ["TaskbarEndTask"]      // "End task" on right-click
+    },
+    {
+      "Key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "Names": ["SearchboxTaskbarMode"] // search: hidden / icon / box
+    }
+  ],
+
+  // Explorer only reads these settings when it starts.
+  "AfterRestore": ["RestartExplorer"]
+}

@@ -1,0 +1,10 @@
+# Build output
+bin/
+obj/
+Release/
+.vs/
+*.user
+
+# Backups contain your personal settings - keep them out of git
+Backups/
+Logs/

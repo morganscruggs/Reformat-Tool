@@ -1,0 +1,26 @@
+// Microsoft PowerToys: settings for every module (FancyZones, Keyboard Manager, Run, ...).
+{
+  "Id": "PowerToys",
+  "Name": "Microsoft PowerToys",
+  "Category": "Windows",
+  "Description": "All module settings: FancyZones layouts, Keyboard Manager remaps, Run, Command Palette and more",
+
+  // PowerToys watches its settings files and rewrites them, so it's closed during a restore.
+  "Processes": ["PowerToys", "PowerToys.*", "Microsoft.CmdPal*"],
+  "Restart": ["%LOCALAPPDATA%\\PowerToys\\PowerToys.exe", "%ProgramFiles%\\PowerToys\\PowerToys.exe"],
+
+  "Folders": [
+    {
+      "Name": "Settings",
+      "Path": "%LOCALAPPDATA%\\Microsoft\\PowerToys",
+      // Skipped: logs (hundreds of MB), downloaded updates and update state.
+      "ExcludeDirs": ["Logs", "LogsModuleInterface", "RunnerLogs", "UpdateLogs", "Updates", "etw"],
+      "ExcludeFiles": ["*.log", "*.cli-lock", "UpdateState.json", "last_version_run.json"]
+    },
+    {
+      "Name": "CommandPalette",
+      "Path": "%LOCALAPPDATA%\\Packages\\Microsoft.CommandPalette_8wekyb3d8bbwe\\LocalState",
+      "ExcludeFiles": ["commandProviderCache.json"]
+    }
+  ]
+}

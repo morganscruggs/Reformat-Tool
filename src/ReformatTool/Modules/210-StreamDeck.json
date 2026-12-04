@@ -1,0 +1,27 @@
+// Elgato Stream Deck: profiles, installed plugins, icon packs and app preferences.
+{
+  "Id": "StreamDeck",
+  "Name": "Elgato Stream Deck",
+  "Category": "Applications",
+  "Description": "Profiles, installed plugins, icon packs and app preferences",
+
+  // Stream Deck saves its profiles when it exits, which would overwrite a restore,
+  // so it's closed first and started again afterwards (if it was running).
+  "Processes": ["StreamDeck"],
+  "Restart": ["%ProgramFiles%\\Elgato\\StreamDeck\\StreamDeck.exe"],
+  "RestartArgs": "--runinbk",
+
+  "Folders": [
+    {
+      "Name": "AppData",
+      "Path": "%APPDATA%\\Elgato\\StreamDeck",
+      // Skipped: logs and caches the app rebuilds, the Node.js runtime it downloads,
+      // its own rolling auto-backups (BackupV3), and Marketplace (sign-in/cache - just sign in again).
+      "ExcludeDirs": ["logs", "Sentry", "QtWebEngine", "NodeJS", "BackupV3", "Marketplace"],
+      "ExcludeFiles": ["*.log"]
+    }
+  ],
+
+  // Device list, window layout, plugin preferences
+  "RegistryKeys": ["HKCU\\Software\\Elgato Systems GmbH"]
+}

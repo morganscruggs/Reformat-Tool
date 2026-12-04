@@ -1,0 +1,8 @@
+// The Windows product key and activation details, saved to a text file (like a key finder).
+{
+  "Id": "WindowsKey",
+  "Name": "Windows Product Key",
+  "Category": "Windows",
+  "Description": "Saves your Windows key and activation details to a text file; nothing is changed on restore",
+  "Actions": ["WindowsProductKey"]
+}

@@ -1,0 +1,15 @@
+// Everything on your Desktop (found even if Windows moved it, e.g. to OneDrive).
+{
+  "Id": "Desktop",
+  "Name": "Desktop Files",
+  "Category": "Windows",
+  "Description": "Every file and folder on your Desktop",
+  "Folders": [
+    {
+      "Name": "Desktop",
+      "Path": "{Desktop}",
+      // Files a previous restore handed back - no need to back them up again
+      "ExcludeDirs": ["Reformat Tool - Restored"]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+// Windows security zones: the sites and network shares you've added under
+// Internet Options > Security > Local intranet / Trusted sites / Restricted sites > Sites.
+// For example a NAS mapped by IP, so programs on it open without the "can't verify who created this file" prompt.
+{
+  "Id": "SecurityZones",
+  "Name": "Trusted Network Locations",
+  "Category": "Windows",
+  "Description": "Sites and network shares you've added to Local intranet, Trusted or Restricted sites (like your NAS)",
+
+  "RegistryKeys": [
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\Domains",  // added by name (e.g. mynas, *.example.com)
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\Ranges"    // added by IP address (e.g. 192.168.1.181)
+  ],
+
+  // The checkboxes on the Local intranet "Sites" page
+  "RegistryValues": [
+    {
+      "Key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap",
+      "Names": ["AutoDetect", "IntranetName", "ProxyByPass", "UNCAsIntranet"]
+    }
+  ]
+}

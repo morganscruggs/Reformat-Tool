@@ -1,0 +1,24 @@
+// War Thunder: controls and settings from the local save files and the game's config.blk, plus a
+// control preset you export from the game (the safest way to carry controls over).
+{
+  "Id": "WarThunder",
+  "Name": "War Thunder Controls",
+  "Category": "Games",
+  "Description": "Control setup and game settings, plus a control preset you export from the game",
+  "Processes": ["aces"],
+  "Folders": [
+    { "Name": "Saves", "Path": "{Documents}\\My Games\\WarThunder\\Saves" },
+    {
+      "Name": "GameConfig",
+      // Steam install (any library), or the Gaijin launcher's default folder
+      "Path": ["{SteamApp:War Thunder}", "%LOCALAPPDATA%\\WarThunder"],
+      "Files": ["config.blk"]
+    }
+  ],
+  "Manual": {
+    "Instructions": "In War Thunder, open Controls and export your control preset to a .blk file, then pick it here.",
+    "Filter": "War Thunder control presets (*.blk)|*.blk|All files (*.*)|*.*",
+    "StartFolder": "{SteamApp:War Thunder}",
+    "RestoreInstructions": "In War Thunder, open Controls, import this preset and select it."
+  }
+}

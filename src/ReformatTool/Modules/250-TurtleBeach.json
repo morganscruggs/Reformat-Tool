@@ -1,0 +1,19 @@
+// Turtle Beach Swarm II (ROCCAT/Turtle Beach mice such as the KONE XP Air): settings, macros, lighting.
+{
+  "Id": "TurtleBeach",
+  "Name": "Turtle Beach Swarm II (mouse)",
+  "Category": "Applications",
+  "Description": "Mouse settings, macros and lighting from Swarm II (anything saved on the mouse itself stays there)",
+  "Processes": ["Turtle Beach Swarm II", "Turtle Beach Swarm II Session Monitor"],
+  "Restart": ["%ProgramFiles%\\Turtle Beach Swarm II\\Turtle Beach Swarm II.exe"],
+  "RestartArgs": "0",
+  "Folders": [
+    {
+      "Name": "AppData",
+      "Path": "%APPDATA%\\Turtle Beach",
+      // Crash dumps and the dated log files every component writes
+      "ExcludeDirs": ["raygun"],
+      "ExcludeFiles": ["*.dmp", "????_??_??_??_??_??.txt"]
+    }
+  ]
+}

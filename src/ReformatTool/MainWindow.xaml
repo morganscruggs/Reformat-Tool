@@ -1,0 +1,468 @@
+<Window x:Class="ReformatTool.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Reformat Tool" Width="820" Height="900" MinWidth="680" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#17171B" Foreground="#ECECF1"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" AllowDrop="True" Icon="app.ico"
+        PreviewDragOver="Window_PreviewDragOver" PreviewDrop="Window_PreviewDrop"
+        Closing="Window_Closing" SourceInitialized="Window_SourceInitialized" ContentRendered="Window_ContentRendered">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#5B8CFF"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#77A0FF"/>
+    <SolidColorBrush x:Key="AccentPressed" Color="#4673E0"/>
+    <SolidColorBrush x:Key="Card" Color="#222228"/>
+    <SolidColorBrush x:Key="CardHover" Color="#2A2A31"/>
+    <SolidColorBrush x:Key="CardBorder" Color="#30303A"/>
+    <SolidColorBrush x:Key="Muted" Color="#9C9CAA"/>
+    <SolidColorBrush x:Key="FieldBack" Color="#1C1C21"/>
+    <SolidColorBrush x:Key="FieldBorder" Color="#3A3A45"/>
+    <SolidColorBrush x:Key="Warn" Color="#F2B84B"/>
+
+    <!-- Slim dark scrollbars -->
+    <Style x:Key="SlimThumb" TargetType="Thumb">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Border Background="#4A4A56" CornerRadius="3"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="MinWidth" Value="10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True" Width="6" HorizontalAlignment="Center">
+              <Track.Thumb><Thumb Style="{StaticResource SlimThumb}"/></Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/>
+          <Setter Property="MinWidth" Value="0"/>
+          <Setter Property="Height" Value="10"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ScrollBar">
+                <Track x:Name="PART_Track" Height="6" VerticalAlignment="Center">
+                  <Track.Thumb><Thumb Style="{StaticResource SlimThumb}"/></Track.Thumb>
+                </Track>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PrimaryButton" TargetType="Button">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="{StaticResource Accent}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="24,10"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentHover}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentPressed}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SecondaryButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#ECECF1"/>
+      <Setter Property="Background" Value="#2C2C34"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}"/>
+      <Setter Property="Padding" Value="16,7"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#363640"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="#26262D"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="LinkButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <ContentPresenter x:Name="Txt" RecognizesAccessKey="False"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource AccentHover}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Txt" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="TabRadio" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="20,7">
+              <ContentPresenter HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#ECECF1"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Accent}"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="TickBox" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#ECECF1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="Box" Width="20" Height="20" CornerRadius="5" BorderThickness="1.5"
+                        BorderBrush="#6E6E7A" Background="Transparent" VerticalAlignment="Center" Margin="0,0,14,0">
+                  <Path x:Name="Mark" Data="M 3.5,8.5 L 7,12 L 13.5,4.5" Stroke="White" StrokeThickness="2.2"
+                        StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+                </Border>
+                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="ModuleCard" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Card}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{StaticResource CardHover}"/></Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Field" TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource FieldBack}"/>
+      <Setter Property="Foreground" Value="#ECECF1"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}"/>
+      <Setter Property="CaretBrush" Value="#ECECF1"/>
+      <Setter Property="SelectionBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="Padding" Value="6,6"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SlimProgress" TargetType="ProgressBar">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="3"/>
+              <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="3" HorizontalAlignment="Left"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SectionTitle" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+
+    <!-- One clickable card per backup item -->
+    <DataTemplate x:Key="ModuleCardTemplate">
+      <Border Style="{StaticResource ModuleCard}">
+        <StackPanel>
+          <CheckBox Style="{StaticResource TickBox}" Padding="14,8"
+                    IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding IsEnabled}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Desc" Text="{Binding Description}" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,1,0,0"/>
+              </StackPanel>
+              <TextBlock Grid.Column="1" Text="{Binding SizeText}" Foreground="#B9B9C6" FontSize="12" VerticalAlignment="Center" Margin="14,0,0,0"/>
+              <Border x:Name="Pill" Grid.Column="2" CornerRadius="10" Padding="10,3" Margin="10,0,0,0" VerticalAlignment="Center" Background="#2C2C34">
+                <TextBlock x:Name="PillText" Text="{Binding Status}" FontSize="11.5" FontWeight="SemiBold" Foreground="#9C9CAA"/>
+              </Border>
+            </Grid>
+          </CheckBox>
+
+          <!-- Manual step: instructions + the exported file(s) to include -->
+          <Grid x:Name="ManualBox" Visibility="Collapsed" Margin="48,0,14,10">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.ColumnSpan="3" Text="{Binding ManualInstructions}" TextWrapping="Wrap" Foreground="{StaticResource Warn}" FontSize="12" Margin="0,0,0,6"/>
+            <TextBox Grid.Row="1" Text="{Binding ManualFilesText, Mode=OneWay}" ToolTip="{Binding ManualFilesTooltip}" IsReadOnly="True"
+                     Style="{StaticResource Field}" FontSize="12" Padding="4,3"/>
+            <Button Grid.Row="1" Grid.Column="1" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="12,4" Margin="8,0,0,0" Click="ManualBrowse_Click"/>
+            <Button x:Name="ManualClear" Grid.Row="1" Grid.Column="2" Content="Clear" Style="{StaticResource LinkButton}" FontSize="12" Margin="10,0,0,0"
+                    VerticalAlignment="Center" Visibility="Collapsed" Click="ManualClear_Click"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding HasManual}" Value="True">
+          <Setter TargetName="ManualBox" Property="Visibility" Value="Visible"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding HasManualFiles}" Value="True">
+          <Setter TargetName="ManualClear" Property="Visibility" Value="Visible"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding StatusKind}" Value="Good">
+          <Setter TargetName="Pill" Property="Background" Value="#1C3A2D"/>
+          <Setter TargetName="PillText" Property="Foreground" Value="#5BD69B"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding StatusKind}" Value="Warn">
+          <Setter TargetName="Pill" Property="Background" Value="#3D3220"/>
+          <Setter TargetName="PillText" Property="Foreground" Value="#F2B84B"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding Description}" Value="">
+          <Setter TargetName="Desc" Property="Visibility" Value="Collapsed"/>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A titled group of cards (Windows / Applications / Games) -->
+    <DataTemplate x:Key="ModuleSectionTemplate">
+      <StackPanel Margin="0,0,0,6">
+        <TextBlock Text="{Binding Header}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="2,2,0,6"/>
+        <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource ModuleCardTemplate}" Focusable="False"/>
+        <TextBlock x:Name="Empty" Text="Nothing here yet." Foreground="#6F6F7C" FontStyle="Italic" Margin="2,0,0,6" Visibility="Collapsed"/>
+      </StackPanel>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+          <Setter TargetName="Empty" Property="Visibility" Value="Visible"/>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid x:Name="Root" Margin="26,22,26,18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*" MinHeight="220"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Grid Grid.Row="0" Margin="0,0,0,14">
+      <StackPanel>
+        <TextBlock Text="Reformat Tool" FontSize="26" FontWeight="SemiBold"/>
+        <TextBlock Text="Back up your app and Windows settings before a reformat, then put them back afterwards."
+                   Foreground="{StaticResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <TextBlock x:Name="VersionText" HorizontalAlignment="Right" VerticalAlignment="Top" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,6,0,0"/>
+    </Grid>
+
+    <!-- Mode switch -->
+    <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1"
+            CornerRadius="9" Padding="4" HorizontalAlignment="Left" Margin="0,0,0,14">
+      <StackPanel Orientation="Horizontal">
+        <RadioButton x:Name="TabBackup" Content="Back up" GroupName="Mode" Style="{StaticResource TabRadio}"/>
+        <RadioButton x:Name="TabRestore" Content="Restore" GroupName="Mode" Style="{StaticResource TabRadio}" Margin="4,0,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="2">
+      <!-- ============ BACKUP ============ -->
+      <Grid x:Name="BackupPanel">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Save the backup to" Style="{StaticResource Label}"/>
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="BackupPath" Style="{StaticResource Field}" TextChanged="BackupPath_TextChanged"/>
+          <Button x:Name="BackupBrowse" Grid.Column="1" Content="Browse..." Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="BackupBrowse_Click"/>
+        </Grid>
+        <TextBlock Grid.Row="2" x:Name="BackupDriveWarning" Foreground="{StaticResource Warn}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"
+                   Text="Heads up: that's your Windows drive, which gets wiped when you reformat. Copy the zip to a USB stick, another drive or cloud storage before you reformat."/>
+
+        <DockPanel Grid.Row="3" Margin="0,16,0,8">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+            <Button x:Name="BackupAll" Content="Select all" Style="{StaticResource LinkButton}" Click="BackupAll_Click"/>
+            <TextBlock Text="   "/>
+            <Button x:Name="BackupNone" Content="Select none" Style="{StaticResource LinkButton}" Click="BackupNone_Click"/>
+          </StackPanel>
+          <TextBlock Text="What do you want to back up?" Style="{StaticResource SectionTitle}"/>
+        </DockPanel>
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+          <StackPanel>
+            <ItemsControl x:Name="BackupList" ItemTemplate="{StaticResource ModuleSectionTemplate}" Focusable="False"/>
+            <TextBlock x:Name="BackupEmpty" Foreground="{StaticResource Warn}" TextWrapping="Wrap" Visibility="Collapsed" Margin="2,0,0,10"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,10,0,0">
+          <Button x:Name="BackupRun" Content="Back up now" Style="{StaticResource PrimaryButton}" Click="BackupRun_Click"/>
+          <TextBlock x:Name="SelectedSize" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- ============ RESTORE ============ -->
+      <Grid x:Name="RestorePanel" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Backup file (you can also drag a backup zip onto this window)" Style="{StaticResource Label}"/>
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="RestorePath" Style="{StaticResource Field}" IsReadOnly="True"/>
+          <Button x:Name="RestoreBrowse" Grid.Column="1" Content="Browse..." Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="RestoreBrowse_Click"/>
+        </Grid>
+        <TextBlock Grid.Row="2" x:Name="RestoreInfo" Foreground="{StaticResource Muted}" Margin="0,8,0,12" TextWrapping="Wrap"
+                   Text="Pick a backup zip to see what's inside it."/>
+
+        <DockPanel Grid.Row="3" Margin="0,0,0,8">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+            <Button x:Name="RestoreAll" Content="Select all" Style="{StaticResource LinkButton}" Click="RestoreAll_Click"/>
+            <TextBlock Text="   "/>
+            <Button x:Name="RestoreNone" Content="Select none" Style="{StaticResource LinkButton}" Click="RestoreNone_Click"/>
+          </StackPanel>
+          <TextBlock Text="What do you want to restore?" Style="{StaticResource SectionTitle}"/>
+        </DockPanel>
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+          <StackPanel>
+            <ItemsControl x:Name="RestoreList" ItemTemplate="{StaticResource ModuleSectionTemplate}" Focusable="False" Visibility="Collapsed"/>
+            <TextBlock x:Name="RestorePlaceholder" Text="The things inside the backup will be listed here."
+                       Foreground="#6F6F7C" FontStyle="Italic" Margin="2,0,0,10"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <CheckBox Grid.Row="5" x:Name="RestoreSafety" IsChecked="True" Style="{StaticResource TickBox}" Margin="15,8,0,0">
+          <TextBlock Text="Back up my current settings first, so I can undo this restore" TextWrapping="Wrap"/>
+        </CheckBox>
+        <TextBlock Grid.Row="6" Text="Tip: install your apps before restoring their settings." Foreground="{StaticResource Muted}" FontSize="12" Margin="49,4,0,0"/>
+        <Button Grid.Row="7" x:Name="RestoreRun" Content="Restore selected" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" IsEnabled="False" Click="RestoreRun_Click"/>
+      </Grid>
+    </Grid>
+
+    <!-- Activity log -->
+    <Border Grid.Row="3" Height="120" Background="#111115" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="8" Margin="0,18,0,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="14,10,14,2">
+          <Button x:Name="OpenFolder" DockPanel.Dock="Right" Content="Open backups folder" Style="{StaticResource LinkButton}" FontSize="12" Click="OpenFolder_Click"/>
+          <TextBlock Text="ACTIVITY" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Muted}"/>
+        </DockPanel>
+        <RichTextBox x:Name="LogBox" Grid.Row="1" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                     Foreground="#C9C9D4" FontFamily="Cascadia Mono, Consolas" FontSize="12" Padding="8,2,8,10"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <FlowDocument PagePadding="0" FontFamily="Cascadia Mono, Consolas" FontSize="12">
+            <Paragraph Margin="0" LineHeight="19"/>
+          </FlowDocument>
+        </RichTextBox>
+      </Grid>
+    </Border>
+
+    <!-- Status bar -->
+    <Grid Grid.Row="4" Margin="2,14,2,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="240"/>
+      </Grid.ColumnDefinitions>
+      <TextBlock x:Name="StatusText" Text="Ready" Foreground="{StaticResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,16,0"/>
+      <ProgressBar x:Name="ProgressBar" Grid.Column="1" Height="6" Minimum="0" Maximum="100" Value="0"
+                   Style="{StaticResource SlimProgress}" Foreground="{StaticResource Accent}" Background="#2A2A32"/>
+    </Grid>
+  </Grid>
+</Window>

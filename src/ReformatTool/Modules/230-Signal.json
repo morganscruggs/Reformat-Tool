@@ -1,0 +1,27 @@
+// Signal Desktop: chats, attachments and settings.
+// Signal's database key is protected by this Windows install, so a plain copy can't be opened after a
+// reformat. The SignalKey action saves the key itself and hands it back to Signal on restore.
+{
+  "Id": "Signal",
+  "Name": "Signal",
+  "Category": "Applications",
+  "Description": "Chats, attachments and settings. Includes the key that unlocks your chats, so keep the backup zip private",
+
+  // Signal's database must not change while it's copied, so it's closed during backup and restore.
+  "Processes": ["Signal"],
+  "CloseDuringBackup": true,
+  "Restart": ["%LOCALAPPDATA%\\Programs\\signal-desktop\\Signal.exe"],
+  "RestartArgs": "--start-in-tray",
+
+  "Folders": [
+    {
+      "Name": "AppData",
+      "Path": "%APPDATA%\\Signal",
+      // Caches, logs and the downloaded updater (~140 MB) are rebuilt by Signal
+      "ExcludeDirs": ["Cache", "Code Cache", "GPUCache", "DawnGraphiteCache", "DawnWebGPUCache", "GrShaderCache",
+                      "GPUPersistentCache", "ShaderCache", "Crashpad", "logs", "update-cache", "temp"]
+    }
+  ],
+  "Actions": ["SignalKey"],
+  "RestoreNote": "Install Signal Desktop before restoring, but don't link it to your phone; just open it after the restore."
+}

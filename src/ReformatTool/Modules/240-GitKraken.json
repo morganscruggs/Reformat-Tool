@@ -1,0 +1,24 @@
+// GitKraken: profiles (open repo tabs, favourites, workspaces), settings and remotes it remembers.
+{
+  "Id": "GitKraken",
+  "Name": "GitKraken",
+  "Category": "Applications",
+  "Description": "Profiles, open repo tabs, workspaces and settings (you may need to sign in to GitHub etc. again)",
+  "Processes": ["gitkraken"],
+  "Restart": ["%LOCALAPPDATA%\\gitkraken\\gitkraken.exe"],
+  "Folders": [
+    {
+      "Name": "Profiles",
+      "Path": "%APPDATA%\\.gitkraken",
+      "ExcludeDirs": ["logs"],
+      "ExcludeFiles": ["error-log.txt", "perf-timings.json"]
+    },
+    {
+      "Name": "AppData",
+      "Path": "%APPDATA%\\GitKraken",
+      "ExcludeDirs": ["Cache", "Code Cache", "GPUCache", "DawnGraphiteCache", "DawnWebGPUCache", "Crashpad", "CrashReports", "sentry"],
+      // Lock markers and sign-in cookies are locked while GitKraken runs and aren't needed
+      "ExcludeFiles": ["LOCK", "Cookies", "Cookies-journal"]
+    }
+  ]
+}
